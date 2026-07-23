@@ -16,18 +16,24 @@ sim_data(
 )
 }
 \arguments{
-\item{M1M2_grid}{Data frame with columns m1 and m2.}
+\item{M1M2_grid}{Data frame with columns \code{m1} and \code{m2}.}
 
-\item{alpha}{Significance level.}
+\item{beta0_true}{True intercept (threshold) parameter.}
+
+\item{beta1_true}{True slope parameter for first variance component.}
+
+\item{beta2_true}{True slope parameter for second variance component.}
+
+\item{alpha}{Significance level (default 0.05).}
 
 \item{seed}{Random seed for reproducibility.}
 
-\item{test}{'onesided' or 'twosided'.}
+\item{test}{Character; \code{"onesided"} (default) or \code{"twosided"}.}
 
-\item{parameterization}{If 'natural', then beta1 and beta2 correspond to first and second random variance. Might be numerically unstable.}
+\item{parameterization}{Character; \code{"natural"} (default).}
 }
 \value{
-Data frame with simulated y and true power.
+Data frame with simulated \code{y} and true power.
 }
 \description{
 Simulate binary outcomes under power model

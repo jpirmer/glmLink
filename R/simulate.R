@@ -1,9 +1,14 @@
 #' Simulate binary outcomes under power model
 #'
-#' @inheritParams power_fun
-#' @param M1M2_grid Data frame with columns m1 and m2.
+#' @param M1M2_grid Data frame with columns \code{m1} and \code{m2}.
+#' @param beta0_true True intercept (threshold) parameter.
+#' @param beta1_true True slope parameter for first variance component.
+#' @param beta2_true True slope parameter for second variance component.
+#' @param alpha Significance level (default 0.05).
 #' @param seed Random seed for reproducibility.
-#' @return Data frame with simulated y and true power.
+#' @param test Character; \code{"onesided"} (default) or \code{"twosided"}.
+#' @param parameterization Character; \code{"natural"} (default).
+#' @return Data frame with simulated \code{y} and true power.
 #' @export
 sim_data <- function(M1M2_grid, beta0_true, beta1_true, beta2_true,
                      alpha = 0.05, seed = NULL, test = "onesided",
