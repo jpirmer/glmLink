@@ -7,6 +7,7 @@
 #' @param use.robust If TRUE, use sandwich covariance; otherwise model-based.
 #' @param transform Logical, whether to interpret \code{opt_phi} on the log-phi
 #'   scale (as in the fit). Defaults to \code{object$transform}.
+#' @param ... Unused.
 #' @return A list with components:
 #'   \item{Power_hat}{Vector of predicted power at rows of \code{newdata}.}
 #'   \item{se}{Vector of Delta-method standard errors.}
@@ -15,7 +16,7 @@
 predict.power_model <- function(object, newdata = NULL,
                                 level = 0.95,
                                 use.robust = FALSE,
-                                transform = object$transform) {
+                                transform = object$transform, ...) {
 
   # 1) Choose design (m1, m2)
   if (is.null(newdata)) {
@@ -35,6 +36,7 @@ predict.power_model <- function(object, newdata = NULL,
   # 3) Map phi -> (beta0, beta1, beta2) on the natural scale
   pars <- stabilityTransformation(opt_phi, transform = transform)
   beta0 <- pars$beta0; beta1 <- pars$beta1; beta2 <- pars$beta2
+  beta3 <- pars$beta3  # 0 unless fitted with small_sample = TRUE
 
   m1_new <- M1M2_grid_new$m1
   m2_new <- M1M2_grid_new$m2
@@ -44,7 +46,8 @@ predict.power_model <- function(object, newdata = NULL,
   Power_hat <- power_fun(m1 = m1_new, m2 = m2_new,
                          beta0 = beta0, beta1 = beta1, beta2 = beta2,
                          alpha = alpha, test = test,
-                         parameterization = parameterization)
+                         parameterization = parameterization,
+                         beta3 = beta3)
 
   # 5) Gradient dP/dphi at opt_phi for each row (size N x p)
   g <- t(vapply(seq_len(N), function(i) {
@@ -54,7 +57,8 @@ predict.power_model <- function(object, newdata = NULL,
         power_fun(m1 = m1_new[i], m2 = m2_new[i],
                   beta0 = p$beta0, beta1 = p$beta1, beta2 = p$beta2,
                   alpha = alpha, test = test,
-                  parameterization = parameterization)
+                  parameterization = parameterization,
+                  beta3 = p$beta3)
       },
       x = opt_phi
     )

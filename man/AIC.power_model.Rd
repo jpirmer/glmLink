@@ -4,16 +4,22 @@
 \alias{AIC.power_model}
 \title{AIC method for power_model objects}
 \usage{
-\method{AIC}{power_model}(object, ...)
+\method{AIC}{power_model}(object, ..., k = 2)
 }
 \arguments{
 \item{object}{A 'power_model' object.}
 
-\item{...}{Further arguments passed to methods.}
+\item{...}{Optionally, further 'power_model' objects.}
+
+\item{k}{Penalty per parameter (default 2).}
 }
 \value{
-A numeric value with class "AIC".
+For a single model, a numeric value with class "AIC"; for several
+  models, a data frame.
 }
 \description{
-AIC method for power_model objects
+For several models (e.g., \code{AIC(fit2, fit2s)}), the default method of
+\pkg{stats} is used and a data frame with columns \code{df} and \code{AIC}
+is returned. \code{BIC()} works via \code{\link{logLik.power_model}}, with
+the number of significance decisions as \code{nobs}.
 }

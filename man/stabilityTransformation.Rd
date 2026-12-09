@@ -7,14 +7,27 @@
 stabilityTransformation(phi, transform = TRUE)
 }
 \arguments{
-\item{phi}{numeric vector (length 3). If transform=TRUE, phi are log-params.}
+\item{phi}{Numeric vector of length 3 or 4.}
 
-\item{transform}{logical. If TRUE: beta0=-exp(phi1), beta1=exp(phi2), beta2=exp(phi3).
-If FALSE: beta0=-phi1, beta1=phi2, beta2=phi3 (natural scale).}
+\item{transform}{Logical. If \code{TRUE}: \code{beta0 = -exp(phi1)},
+\code{beta1 = exp(phi2)}, \code{beta2 = exp(phi3)}. If \code{FALSE}:
+\code{beta0 = -phi1}, \code{beta1 = phi2}, \code{beta2 = phi3}.
+In both cases \code{beta3 = phi4} (and \code{0} if \code{length(phi) == 3}).}
 }
 \value{
-list(beta0=..., beta1=..., beta2=...)
+\code{list(beta0, beta1, beta2, beta3)}.
 }
 \description{
-Stability transformation for optimization parameters
+Maps the optimization parameters \code{phi} to the model parameters of
+\code{\link{power_fun}}. \code{beta3} (if present) is always kept on its
+original scale: it is estimated with the box constraint
+\eqn{\beta_3 \ge 0}, because a log-transformation could never reach
+\eqn{\beta_3 = 0}, the null hypothesis of the boundary test in
+\code{\link{anova.power_model}} (Self & Liang, 1987, Case 5).
+}
+\references{
+Self, S. G., & Liang, K.-Y. (1987). Asymptotic properties of maximum
+likelihood estimators and likelihood ratio tests under nonstandard
+conditions. \emph{Journal of the American Statistical Association, 82}(398),
+605-610. \url{https://www.jstor.org/stable/2289471}
 }

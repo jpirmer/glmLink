@@ -16,27 +16,31 @@ negLL(
 )
 }
 \arguments{
-\item{phi}{Numeric vector of (possibly log-transformed) parameters.}
+\item{phi}{Numeric vector of length 3 or 4 (optimization scale, see
+\code{\link{stabilityTransformation}}). Length 4 includes the
+finite-sample parameter \code{beta3}.}
 
-\item{y}{Integer 0/1 response vector.}
+\item{y}{Integer 0/1 vector of significance decisions.}
 
-\item{m1}{Numeric vector; first variance component.}
+\item{m1}{Numeric vector; number of subjects.}
 
-\item{m2}{Numeric vector; second variance component.}
+\item{m2}{Numeric vector; number of items.}
 
 \item{alpha}{Significance level (default 0.05).}
 
 \item{test}{Character; \code{"onesided"} (default) or \code{"twosided"}.}
 
-\item{parameterization}{Character; \code{"natural"} (default).}
+\item{parameterization}{Character; \code{"natural"} (default) or
+\code{"ratio"}, see \code{\link{power_fun}}.}
 
-\item{transform}{Logical; if \code{TRUE} (default), \code{phi} is on the
-log scale.}
+\item{transform}{Logical; if \code{TRUE} (default), \code{phi[1:3]} are on
+the log scale.}
 }
 \value{
 Scalar negative log-likelihood.
 }
 \description{
-Computes the negative log-likelihood of the binary power model given
-transformation parameters \code{phi}, used internally for optimization.
+Computes the negative Bernoulli log-likelihood of the significance
+decisions \code{y} under \code{\link{power_fun}}, given the optimization
+parameters \code{phi}. Used internally by \code{\link{fit_model}}.
 }

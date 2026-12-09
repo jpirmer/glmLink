@@ -9,7 +9,8 @@
   newdata = NULL,
   level = 0.95,
   use.robust = FALSE,
-  transform = object$transform
+  transform = object$transform,
+  ...
 )
 }
 \arguments{
@@ -24,6 +25,8 @@ training design stored in the fitted object.}
 
 \item{transform}{Logical, whether to interpret \code{opt_phi} on the log-phi
 scale (as in the fit). Defaults to \code{object$transform}.}
+
+\item{...}{Unused.}
 }
 \value{
 A list with components:

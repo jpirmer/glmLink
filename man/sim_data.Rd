@@ -12,17 +12,19 @@ sim_data(
   alpha = 0.05,
   seed = NULL,
   test = "onesided",
-  parameterization = "natural"
+  parameterization = "natural",
+  beta3_true = 0
 )
 }
 \arguments{
-\item{M1M2_grid}{Data frame with columns \code{m1} and \code{m2}.}
+\item{M1M2_grid}{Data frame with columns \code{m1} (number of subjects) and
+\code{m2} (number of items); one row per simulated decision.}
 
 \item{beta0_true}{True intercept (threshold) parameter.}
 
-\item{beta1_true}{True slope parameter for first variance component.}
+\item{beta1_true}{True \code{beta1} of \code{\link{power_fun}}.}
 
-\item{beta2_true}{True slope parameter for second variance component.}
+\item{beta2_true}{True \code{beta2} of \code{\link{power_fun}}.}
 
 \item{alpha}{Significance level (default 0.05).}
 
@@ -30,11 +32,16 @@ sim_data(
 
 \item{test}{Character; \code{"onesided"} (default) or \code{"twosided"}.}
 
-\item{parameterization}{Character; \code{"natural"} (default).}
+\item{parameterization}{Character; \code{"natural"} (default) or
+\code{"ratio"}.}
+
+\item{beta3_true}{True finite-sample parameter \code{beta3} (default 0).}
 }
 \value{
 Data frame with simulated \code{y} and true power.
 }
 \description{
-Simulate binary outcomes under power model
+Draws significance decisions \eqn{y \sim \mathrm{Bernoulli}(P)} with
+\eqn{P} from \code{\link{power_fun}}. Useful to check the estimation in
+\code{\link{fit_model}}.
 }

@@ -2,34 +2,40 @@
 % Please edit documentation in R/fit.R
 \name{fit_model}
 \alias{fit_model}
-\title{Fit parametric power model with robust start/jitter loop}
+\title{Fit the crossed-design power model by maximum likelihood}
 \usage{
 fit_model(
   dat,
   alpha = 0.05,
   test = "onesided",
-  parameterization = "natural",
+  parameterization = c("natural", "ratio"),
   start = NULL,
   transform = TRUE,
   max_tries = 25,
   jitter_scale = 0.5,
   eps_flat_sd = 1e-06,
-  eps_edges = 1e-10
+  eps_edges = 1e-10,
+  small_sample = FALSE
 )
 }
 \arguments{
-\item{dat}{Data frame with columns y, m1, m2.}
+\item{dat}{Data frame with columns \code{y} (0/1 significance decision),
+\code{m1} (number of subjects) and \code{m2} (number of items).}
 
 \item{alpha}{Significance level.}
 
-\item{test}{'onesided' or 'twosided'.}
+\item{test}{\code{"onesided"} (default) or \code{"twosided"}.}
 
-\item{parameterization}{Passed to power_fun.}
+\item{parameterization}{\code{"natural"} (default) or \code{"ratio"};
+passed to \code{\link{power_fun}}.}
 
-\item{start}{Optional numeric vector of length 3 (phi). If NULL,
-defaults depend on \code{transform}.}
+\item{start}{Optional numeric vector (optimization scale, see
+\code{\link{stabilityTransformation}}) of length 3, or length 4 if
+\code{small_sample = TRUE} (a length-3 start is then extended by
+\code{beta3 = 1}). If \code{NULL}, defaults depend on \code{transform}.}
 
-\item{transform}{If TRUE, \code{phi} are log-parameters (mapped via exp()).}
+\item{transform}{If \code{TRUE}, \code{beta0}, \code{beta1}, \code{beta2}
+are optimized on the log scale (mapped via \code{exp()}).}
 
 \item{max_tries}{Maximum optimization attempts.}
 
@@ -38,11 +44,53 @@ defaults depend on \code{transform}.}
 \item{eps_flat_sd}{Threshold for sd(P) to flag flat power curves.}
 
 \item{eps_edges}{Threshold near 0/1 to flag degenerate power.}
+
+\item{small_sample}{Logical. If \code{TRUE}, the finite-sample parameter
+\code{beta3} is estimated; if \code{FALSE} (default), \code{beta3 = 0}.}
 }
 \value{
 An object of class \code{power_model}.
 }
 \description{
-Tries optimization from reasonable starts, jitters on failure,
-and only accepts solutions that are converged, finite, and non-degenerate.
+Fits \code{\link{power_fun}} to binary significance decisions \code{y}
+observed at numbers of subjects \code{m1} and items \code{m2} (e.g., from a
+simulation study, as in the MSPE approach of Irmer et al., 2024) by
+maximum likelihood via \code{nlminb()}. Tries optimization from reasonable
+starts, jitters on failure, and only accepts solutions that are converged,
+finite, and non-degenerate.
+}
+\details{
+With \code{small_sample = TRUE}, the finite-sample term
+\eqn{\beta_3/(m_1 m_2)} of \code{\link{power_fun}} is estimated in
+addition (cf. Westfall et al., 2014, p. 2026). \eqn{\beta_3} is estimated
+on its original scale subject to \eqn{\beta_3 \ge 0}. The nested two-term
+model is fitted first; its estimates, extended by \eqn{\beta_3 = 1}, are
+the default start (starting exactly at the boundary \eqn{\beta_3 = 0}
+slows down \code{nlminb()} considerably). The nested fit is stored and used
+by \code{\link{summary.power_model}} for the boundary likelihood ratio test
+of \eqn{\beta_3 = 0} (see \code{\link{anova.power_model}}).
+}
+\examples{
+\donttest{
+grid <- expand.grid(m1 = c(20, 50, 100, 300), m2 = c(20, 50, 100, 300))
+grid <- grid[rep(seq_len(nrow(grid)), each = 100), ]
+dat  <- sim_data(grid, beta0_true = -1.645, beta1_true = .3,
+                 beta2_true = .7, beta3_true = 5,
+                 parameterization = "ratio", seed = 1)
+fit2  <- fit_model(dat, parameterization = "ratio")
+fit2s <- fit_model(dat, parameterization = "ratio", small_sample = TRUE)
+anova(fit2, fit2s)
+}
+}
+\references{
+Irmer, J. P., Klein, A. G., & Schermelleh-Engel, K. (2024). Model-implied
+simulation-based power estimation for correctly specified and
+distributionally misspecified models: Applications to nonlinear and linear
+structural equation models. \emph{Behavior Research Methods, 56},
+8955-8991. \doi{10.3758/s13428-024-02507-z}
+
+Westfall, J., Kenny, D. A., & Judd, C. M. (2014). Statistical power and
+optimal design in experiments in which samples of participants respond to
+samples of stimuli. \emph{Journal of Experimental Psychology: General,
+143}(5), 2020-2045. \doi{10.1037/xge0000014}
 }

@@ -15,7 +15,8 @@ Defaults to object$transform.}
 \item{...}{Unused.}
 }
 \value{
-Named numeric vector of coefficients (beta0, beta1, beta2).
+Named numeric vector of coefficients (beta0, beta1, beta2, and
+  beta3 if the model was fitted with \code{small_sample = TRUE}).
 }
 \description{
 coef method for power_model objects

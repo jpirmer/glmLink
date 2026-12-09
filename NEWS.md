@@ -1,4 +1,14 @@
 
+### glmLink 0.6.0
+
+* Crossed-design power model (`power_fun()`, `fit_model()`): optional finite-sample term `beta3 / (m1 * m2)` (residual term of Westfall et al., 2014; Jiang et al., 2026, Sec. 4.1). Estimated with `fit_model(..., small_sample = TRUE)`, default `FALSE` keeps the two-term model.
+  * `beta3` is estimated on its original scale with `beta3 >= 0`; the nested two-term fit is used as start and stored for the test of `beta3 = 0`.
+  * The non-natural parameterization is now called `"ratio"` (checked via `match.arg()`).
+* New `anova()` method for `power_model` objects: LR tests of nested models, with the 50:50 mixture of chi^2_0 and chi^2_1 for `beta3 = 0` (Self & Liang, 1987, Case 5).
+* New `summary()` and `vcov()` methods for `power_model` objects; `AIC()` now works for several models, `BIC()` works via `logLik()`.
+* `sim_data()` gets `beta3_true`.
+* Add README and first tests (testthat).
+
 ### glmLink 0.4.0
 
 * Add linear interpolation and non-decreasing splines and crude and non-parametric approximations of the power curve.
