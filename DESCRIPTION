@@ -1,13 +1,15 @@
 Package: glmLink
 Type: Package
 Title: Models for Power
-Version: 0.5.0
+Version: 0.6.0
 Authors@R: 
   person(given = "Julien", family = "Irmer", role = c("aut", "cre"),
          email = "jpirmer@gmail.com")
 Description: Provides functions for computing power, simulating binary outcomes, fitting a parametric power model via maximum likelihood, and obtaining confidence intervals through delta-method approximations.
 Depends: R (>= 4.0)
 Imports: numDeriv, stats, sandwich, scam
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
 License: MIT + file LICENSE
 Encoding: UTF-8
 RoxygenNote: 7.3.3
