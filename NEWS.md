@@ -1,4 +1,14 @@
 
+### glmLink 0.7.0
+
+* New t-link power models for t-tests with `df(N)` degrees of freedom (e.g., a regression coefficient with `df = N - k - 1`): `tlink_power_fit()` with the noncentral t family (`"nct"`, `"nct_b0"`, `"nct_gamma"`, `"nct_full"`), the shifted central t links (`"tlink_naive"`, `"tlink_offset"`) and the MSPE probit (`"probit"`, as a fallback).
+  * `df` is a function of N (or a constant) and is evaluated at every N used for fitting, prediction and inversion.
+  * Methods `print()`, `coef()`, `vcov()`, `logLik()`, `nobs()`, `predict()`, `confint()`; `tlink_target_n()` and the one-step wrapper `FitAndPredict_tlink()` with the same output as `FitAndPredict_glm()`.
+  * Restarts after failed optimization are deterministic, so fitting does not change the random number stream of a simulation.
+* New `FitAndPredict_compare()`: several power models of any family on the same decisions, one long table with required N, logLik, AIC, BIC, convergence, run time, warnings and errors (caught per model).
+* New `logLik()` methods for `glm_power_fit`, `wald_power_fit` and `nchisq_fit`, so `AIC()` and `BIC()` compare models across families.
+* README: section on the t-link family and figures on the size of the finite-sample term of the crossed design; README.md is now generated from `README.Rmd`.
+
 ### glmLink 0.6.0
 
 * Crossed-design power model (`power_fun()`, `fit_model()`): optional finite-sample term `beta3 / (m1 * m2)` (residual term of Westfall et al., 2014; Jiang et al., 2026, Sec. 4.1). Estimated with `fit_model(..., small_sample = TRUE)`, default `FALSE` keeps the two-term model.

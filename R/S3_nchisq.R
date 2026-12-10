@@ -38,6 +38,24 @@ vcov.nchisq_fit <- function(object, transformed = TRUE, ...) {
   tr$vcov
 }
 
+#' Log-likelihood of a noncentral chi-square power model
+#'
+#' Bernoulli log-likelihood at the estimates (\code{NA} for a failed fit);
+#' \code{df} is 2 with a free \code{beta0} and 1 otherwise. Allows
+#' \code{AIC()} and \code{BIC()} across power-model families.
+#'
+#' @param object An object of class \code{nchisq_fit}.
+#' @param ... Ignored.
+#' @return Object of class \code{"logLik"}.
+#' @export
+logLik.nchisq_fit <- function(object, ...) {
+  val <- if (anyNA(object$est_full_native)) NA_real_ else
+    sum(.nchisq_ll_vec(object$est_full_native, Ns = object$Ns, df = object$df,
+                       sig = object$sig, param_link = object$param_link))
+  structure(val, df = 1L + object$beta0_is_free, nobs = length(object$sig),
+            class = "logLik")
+}
+
 #' @export
 print.nchisq_fit <- function(x, digits = 4, ...) {
   cat("nchisq_fit (param_link =", x$param_link, ")\n")

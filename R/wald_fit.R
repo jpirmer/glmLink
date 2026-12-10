@@ -184,6 +184,28 @@ coef.wald_power_fit <- function(object, ...) {
   c(beta0 = object$beta0, beta1 = object$beta1)
 }
 
+#' Log-likelihood of a Wald power model
+#'
+#' Bernoulli log-likelihood at the estimates (\code{NA} if the fit did not
+#' converge); \code{df} is 2 with a free \code{beta0} and 1 otherwise.
+#' Allows \code{AIC()} and \code{BIC()} across power-model families.
+#'
+#' @param object A \code{wald_power_fit} object.
+#' @param ... Ignored.
+#' @return Object of class \code{"logLik"}.
+#' @export
+logLik.wald_power_fit <- function(object, ...) {
+  val <- if (object$converged) {
+    -.wald_nll(if (object$beta0_is_free) c(object$beta0, object$beta1) else object$beta1,
+               Ns = object$Ns, sig = object$sig,
+               beta0_fixed_val = object$beta0_fixed_val)
+  } else {
+    NA_real_
+  }
+  structure(val, df = 1L + object$beta0_is_free, nobs = length(object$sig),
+            class = "logLik")
+}
+
 #' Predict P(N) from a wald_power_fit
 #'
 #' @param object A \code{wald_power_fit} object.

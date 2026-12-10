@@ -1,7 +1,7 @@
 Package: glmLink
 Type: Package
 Title: Models for Power
-Version: 0.6.0
+Version: 0.7.0
 Authors@R: 
   person(given = "Julien", family = "Irmer", role = c("aut", "cre"),
          email = "jpirmer@gmail.com")

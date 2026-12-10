@@ -245,6 +245,20 @@ vcov.glm_power_fit <- function(object, ...) {
   object$vcov_free
 }
 
+#' Log-likelihood of a GLM power model
+#'
+#' Bernoulli log-likelihood of the underlying \code{glm} fit; \code{df}
+#' counts the estimated coefficients only (a fixed intercept is not counted).
+#' Allows \code{AIC()} and \code{BIC()} across power-model families.
+#'
+#' @param object A \code{glm_power_fit} object.
+#' @param ... Ignored.
+#' @return Object of class \code{"logLik"}.
+#' @export
+logLik.glm_power_fit <- function(object, ...) {
+  stats::logLik(object$glm_fit)
+}
+
 #' Predict P(N) from a fitted glm_power_fit
 #'
 #' @param object A \code{glm_power_fit} object.
